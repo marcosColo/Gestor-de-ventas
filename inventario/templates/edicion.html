@@ -1,0 +1,41 @@
+{% extends './index.html' %}
+
+{% block title %} Editar producto {% endblock %}
+
+{% block body %}
+<div class="container">
+    <div class="row">
+        <div class="col-10 offset-1 col-md-4 offset-md-4">
+            <div class="d-flex vh-100 justify-content-center align-items-center">
+                <div class="card align-items-center">
+                    <div class="card-body">
+                        <div class="card-title display-5 fs-3 border border-top-0 border-end-0 border-start-0">Editar un producto</div>
+                        <form action="/editar/" method="POST">{% csrf_token %}
+                            <div class="form-group">
+                                <input type="text" class="form-control" name="pro-codigo" value="{{product.codigo}}" minlength="5" maxlength="5" required placeholder="Codigo">
+                            </div>
+                            <div class="form-group">
+                                <input type="text" class="form-control" name="pro-cantidad" value="{{product.cantidad}}" required placeholder="Cantidad">
+                            </div>
+                            <div class="form-group">
+                                <input type="text" class="form-control" name="pro-detalle" value="{{product.detalle}}" required placeholder="Detalle">
+                            </div>
+                            <div class="form-group">
+                                <input type="text" class="form-control" name="pro-costo" value="{{product.costo}}" required placeholder="Precio de coste">
+                            </div>
+                            <div class="form-group">
+                                <input type="text" class="form-control" name="pro-venta" value="{{product.venta}}" required placeholder="Precio de venta">
+                            </div>
+                            <div class="form-group">
+                                <div class="d-grid gap-2">
+                                    <button type="submit" class="btn btn-success display-block">Guardar</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

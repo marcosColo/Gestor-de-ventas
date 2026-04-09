@@ -1,0 +1,53 @@
+{% extends './index.html' %}
+
+{% block title %} Inventario {% endblock %}
+
+{% block body %}
+<div class="container">
+    <div class="row">
+        <div class="d-inline-flex">
+            <div class="d-inline-flex">
+                <h1 class="display-5 text-light">Inventario actual:</h1>
+            </div>
+
+        </div>
+    </div>
+    <div class="row">
+            <div class="d-flex justify-content-start align-items-center">
+                <button type="submit" class="align-items-center justify-content-start btn btn-success"><a class="text-light" style="text-decoration: none;" href="/agregar/">Agregar producto</a></button>
+            </div>
+    </div>
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Codigo</th>
+                            <th>Cantidad</th>
+                            <th>Detalle</th>
+                            <th>Costo</th>
+                            <th>Precio Venta</th>
+                            <th colspan="2">Opciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                            {% for i in productardo %}
+                            <tr>
+                                <td>{{i.codigo}}</td>
+                                <td>{{i.cantidad}}</td>
+                                <td>{{i.detalle}}</td>
+                                <td>{{i.costo}}</td>
+                                <td>{{i.venta}}</td>
+                                <td><a href="edicion/{{i.codigo}}" class="btn btn-primary">Editar</a></td>
+                                <td><a href="eliminar/{{i.codigo}}" class="btn btn-danger">Eliminar</a></td>
+                                {% endfor %}
+                            </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
